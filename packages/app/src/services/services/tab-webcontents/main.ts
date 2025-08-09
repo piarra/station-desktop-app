@@ -286,6 +286,10 @@ export class TabWebContentsServiceImpl extends TabWebContentsService implements 
         }
         else if (details.disposition === 'foreground-tab') {
           useDownloadHack = handleDownloadHack(wc, details.url);
+          if (!useDownloadHack) {
+            provider.dispatchUrl(details.url, wc.id, DEFAULT_BROWSER);
+            return { action: 'deny' };
+          }
         }
 
         //vk: 2023.09.29 don't know how to verify this hack
